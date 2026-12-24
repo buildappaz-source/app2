@@ -26,6 +26,7 @@ import com.composecanli.app.screens.DashboardScreen
 import com.composecanli.app.screens.LoginScreen
 import com.composecanli.app.screens.ProductDetailScreen
 import com.composecanli.app.screens.ProfileScreen
+import com.composecanli.app.screens.ProfileScreen
 import com.composecanli.app.ui.theme.ComposeCanliTheme
 
 class MainActivity : ComponentActivity() {
@@ -130,6 +131,9 @@ fun AppNavigation() {
                     ProductDetailScreen(onRunAction = ::handleAction)
                 }
                 composable("profile-activity") {
+                    ProfileScreen(onRunAction = ::handleAction)
+                }
+                composable("ekran-xfxb9q") {
                     ProfileScreen(onRunAction = ::handleAction)
                 }
             }
