@@ -9,6 +9,8 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import java.util.concurrent.TimeUnit
 
 object ApiClient {
+    const val BASE_URL: String = "https://jsonplaceholder.typicode.com"
+
     private val jsonMediaType = "application/json; charset=utf-8".toMediaType()
 
     private val client = OkHttpClient.Builder()
@@ -16,13 +18,25 @@ object ApiClient {
         .readTimeout(20, TimeUnit.SECONDS)
         .build()
 
+    fun resolveUrl(pathOrUrl: String): String {
+        val trimmed = pathOrUrl.trim()
+        if (trimmed.startsWith("http://", ignoreCase = true) || trimmed.startsWith("https://", ignoreCase = true)) {
+            return trimmed
+        }
+        val base = BASE_URL.trimEnd('/')
+        if (base.isEmpty()) return trimmed
+        if (trimmed.isEmpty()) return base
+        return "$base/${trimmed.trimStart('/')}"
+    }
+
     private suspend fun executeRequest(
         url: String,
         method: String,
         jsonBody: String?
     ): Result<String> = withContext(Dispatchers.IO) {
         runCatching {
-            val builder = Request.Builder().url(url)
+            val fullUrl = resolveUrl(url)
+            val builder = Request.Builder().url(fullUrl)
             when (method) {
                 "POST" -> builder.post((jsonBody ?: "{}").toRequestBody(jsonMediaType))
                 "PUT" -> builder.put((jsonBody ?: "{}").toRequestBody(jsonMediaType))

@@ -139,8 +139,8 @@ fun DashboardScreen(onRunAction: (String) -> Unit = {}) {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Button(
-                        onClick = { selectedTab = 1; onRunAction("act-send-money") },
+                    Button(    
+                        onClick = { navController.navigate("profile-activity"); onRunAction("act-my1ic6pj") },
                         modifier = Modifier.weight(1f)
                     ) {
                         Icon(Icons.AutoMirrored.Filled.Send, contentDescription = null)
@@ -148,7 +148,7 @@ fun DashboardScreen(onRunAction: (String) -> Unit = {}) {
                         Text("Para Gönder")
                     }
                     OutlinedButton(
-                        onClick = { selectedTab = 0 },
+                        onClick = { selectedTab = 0; onRunAction("act-my1iegwf") },
                         modifier = Modifier.weight(1f)
                     ) {
                         Icon(Icons.Default.Add, contentDescription = null)
@@ -272,6 +272,18 @@ fun DashboardScreen(onRunAction: (String) -> Unit = {}) {
                         }
                     }
                 }
+            }
+            item {
+
+              Button(onClick = {  }) {
+    // Text("Tıkla")
+    Icon(
+                    imageVector = Icons.Filled.ChevronLeft,
+                    contentDescription = "ChevronLeft"
+                )
+}on()
+              
+                
             }
         }
     }

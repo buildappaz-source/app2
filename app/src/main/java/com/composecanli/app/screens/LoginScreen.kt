@@ -106,13 +106,13 @@ fun LoginScreen(onRunAction: (String) -> Unit = {}) {
                     )
                     Text(text = "Beni hatırla", fontSize = 14.sp)
                 }
-                TextButton(onClick = { loginCount++; onRunAction("act-login-api") }) {
+                TextButton(onClick = { loginCount++ }) {
                     Text("Şifremi unuttum")
                 }
             }
 
             Button(
-                onClick = { loginCount++ },
+                onClick = { loginCount++; onRunAction("act-login-api") },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp)

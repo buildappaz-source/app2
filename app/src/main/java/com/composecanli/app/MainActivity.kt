@@ -60,7 +60,6 @@ fun AppNavigation() {
 
     fun handleAction(ruleId: String) {
         when (ruleId) {
-            "act-send-money" -> navController.navigate("login-activity")
             "act-login-api" -> scope.launch {
                 val res = ApiClient.sendLogin()
                 val msg = res.fold(
@@ -77,6 +76,8 @@ fun AppNavigation() {
                     scope.launch { snackbarHostState.showSnackbar("CAMERA izni AndroidManifest.xml içinde tanımlı.") }
                 }
             }
+            "act-my1ic6pj" -> navController.navigate("product-detail-activity")
+            "act-my1iegwf" -> navController.navigate("profile-activity")
         }
     }
 
