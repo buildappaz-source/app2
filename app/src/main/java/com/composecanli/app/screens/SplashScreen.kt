@@ -59,14 +59,20 @@ fun SplashScreen(onFinished: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.app_logo),
-                contentDescription = "ComposeCanlı",
+            Box(
                 modifier = Modifier
-                    .size(96.dp)
-                    .clip(RoundedCornerShape(24.dp)),
-                contentScale = ContentScale.Crop
-            )
+                    .size(92.dp)
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(Color(0xFFF8FAFC).copy(alpha = 0.14f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "CO",
+                    color = Color(0xFFF8FAFC),
+                    fontSize = 32.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
             Spacer(modifier = Modifier.height(22.dp))
             Text(
                 text = "ComposeCanlı",

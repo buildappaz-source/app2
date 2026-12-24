@@ -58,6 +58,27 @@ fun AppNavigation() {
         }
     }
 
+    fun resolveRoute(raw: String): String = when (raw.trim().lowercase()) {
+        "login-activity" -> "login-activity"
+        "giriş ekranı" -> "login-activity"
+        "loginactivity" -> "login-activity"
+        "loginscreen" -> "login-activity"
+        "product-detail-activity" -> "product-detail-activity"
+        "ürün detayı" -> "product-detail-activity"
+        "productdetailactivity" -> "product-detail-activity"
+        "productdetailscreen" -> "product-detail-activity"
+        "profile-activity" -> "profile-activity"
+        "profil ve ayarlar" -> "profile-activity"
+        "profileactivity" -> "profile-activity"
+        "profilescreen" -> "profile-activity"
+        "ekran-pi4yvi" -> "ekran-pi4yvi"
+        "para yatir" -> "ekran-pi4yvi"
+        "paryatirkt" -> "ekran-pi4yvi"
+        "mainscreen" -> "ekran-pi4yvi"
+        "ekranpi4yvi" -> "ekran-pi4yvi"
+        else -> raw.trim()
+    }
+
     fun handleAction(ruleId: String) {
         when (ruleId) {
             "act-login-api" -> scope.launch {
@@ -76,9 +97,9 @@ fun AppNavigation() {
                     scope.launch { snackbarHostState.showSnackbar("CAMERA izni AndroidManifest.xml içinde tanımlı.") }
                 }
             }
-            "act-my1ic6pj" -> navController.navigate("product-detail-activity")
-            "act-code-arrowback-1" -> navController.navigate("dashboard-activity")
-            "act-code-yatr-2" -> navController.navigate("par-yatirkt")
+            "act-my1ic6pj" -> runCatching { navController.navigate(resolveRoute("product-detail-activity")) }
+            "act-code-arrowback-1" -> runCatching { navController.navigate(resolveRoute("dashboard-activity")) }
+            "act-code-yatr-2" -> runCatching { navController.navigate(resolveRoute("ekran-pi4yvi")) }
         }
     }
 
@@ -107,13 +128,13 @@ fun AppNavigation() {
                     LoginScreen(onRunAction = ::handleAction)
                 }
                 composable("product-detail-activity") {
-                    ProductDetailScreen(onRunAction = ::handleAction, onNavigate = { route -> runCatching { navController.navigate(route) } })
+                    ProductDetailScreen(onRunAction = ::handleAction, onNavigate = { route -> runCatching { navController.navigate(resolveRoute(route)) } })
                 }
                 composable("profile-activity") {
                     ProfileScreen(onRunAction = ::handleAction)
                 }
                 composable("ekran-pi4yvi") {
-                    MainScreen(onRunAction = ::handleAction, onNavigate = { route -> runCatching { navController.navigate(route) } })
+                    MainScreen(onRunAction = ::handleAction, onNavigate = { route -> runCatching { navController.navigate(resolveRoute(route)) } })
                 }
             }
         }
