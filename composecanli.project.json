@@ -1,0 +1,44 @@
+{
+  "format": "composecanli-android-project",
+  "schemaVersion": 2,
+  "studioVersion": "2.4.0",
+  "exportedAt": "2026-12-24T23:07:46.952Z",
+  "projectConfig": {
+    "schemaVersion": 2,
+    "studioVersion": "2.4.0",
+    "appName": "Hedio Market",
+    "packageName": "com.example.hedio",
+    "versionName": "1.0.0",
+    "minSdk": 24,
+    "startSessionId": "main-screen",
+    "permissions": [
+      "INTERNET",
+      "POST_NOTIFICATIONS"
+    ],
+    "baseUrl": "https://jsonplaceholder.typicode.com",
+    "endpoints": [],
+    "actions": [],
+    "hasAppLogo": false,
+    "splash": {
+      "enabled": true,
+      "backgroundColor": "#0F172A",
+      "textColor": "#F8FAFC",
+      "title": "Hedio Market",
+      "subtitle": "Jetpack Compose Android Uygulaması",
+      "durationMs": 1800
+    },
+    "customPermissions": [],
+    "gradleDependencies": []
+  },
+  "screens": {
+    "app/src/main/java/com/example/hedio/screens/MainScreen.kt": {
+      "id": "main-screen",
+      "title": "Ana Ekran",
+      "fileName": "MainScreen.kt",
+      "description": "Temiz başlangıç ekranı.",
+      "category": "Özel Tasarım",
+      "themeId": "kotlin-indigo",
+      "themeMode": "dark"
+    }
+  }
+}

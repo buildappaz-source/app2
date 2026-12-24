@@ -13,5 +13,5 @@ dependencyResolutionManagement {
         maven("https://jitpack.io")
     }
 }
-rootProject.name = "ComposeCanli"
+rootProject.name = "HedioMarket"
 include(":app")

@@ -1,4 +1,4 @@
-package com.composecanli.app.logic
+package com.example.hedio.logic
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -53,9 +53,5 @@ object ApiClient {
         }
     }
 
-    suspend fun getProfile(): Result<String> =
-        executeRequest(url = "https://jsonplaceholder.typicode.com/users/1", method = "GET", jsonBody = null)
-
-    suspend fun sendLogin(jsonBody: String = "{\"email\":\"mert.kaya@ornek.com\"}"): Result<String> =
-        executeRequest(url = "https://jsonplaceholder.typicode.com/posts", method = "POST", jsonBody = jsonBody)
+    // Mantık ve İzinler panelinden REST endpoint eklediğinizde burada otomatik oluşur.
 }

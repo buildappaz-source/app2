@@ -1,4 +1,4 @@
-package com.composecanli.app.screens
+package com.example.hedio.screens
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -31,7 +31,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
-import com.composecanli.app.R
+import com.example.hedio.R
 
 @Composable
 fun SplashScreen(onFinished: () -> Unit) {
@@ -48,7 +48,7 @@ fun SplashScreen(onFinished: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF04236C))
+            .background(Color(0xFF0F172A))
             .padding(32.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -67,7 +67,7 @@ fun SplashScreen(onFinished: () -> Unit) {
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "CO",
+                    text = "HE",
                     color = Color(0xFFF8FAFC),
                     fontSize = 32.sp,
                     fontWeight = FontWeight.Bold
@@ -75,7 +75,7 @@ fun SplashScreen(onFinished: () -> Unit) {
             }
             Spacer(modifier = Modifier.height(22.dp))
             Text(
-                text = "ComposeCanlı",
+                text = "Hedio Market",
                 color = Color(0xFFF8FAFC),
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Bold,

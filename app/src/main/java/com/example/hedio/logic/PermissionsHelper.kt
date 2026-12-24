@@ -1,4 +1,4 @@
-package com.composecanli.app.logic
+package com.example.hedio.logic
 
 import android.Manifest
 import android.content.pm.PackageManager

@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.composecanli.app"
+    namespace = "com.example.hedio"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.composecanli.app"
+        applicationId = "com.example.hedio"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
