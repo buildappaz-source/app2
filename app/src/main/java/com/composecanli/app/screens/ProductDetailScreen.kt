@@ -1,5 +1,13 @@
 package com.composecanli.app.screens
 
+import androidx.compose.material.icons.automirrored.filled.*
+import androidx.compose.foundation.lazy.*
+import androidx.compose.foundation.*
+import androidx.compose.foundation.shape.*
+import androidx.compose.ui.*
+import androidx.compose.ui.draw.*
+import androidx.compose.ui.unit.*
+
 import com.composecanli.app.R
 
 import android.os.Bundle
@@ -28,7 +36,7 @@ import androidx.compose.ui.unit.sp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProductDetailScreen(onRunAction: (String) -> Unit = {}) {
+fun ProductDetailScreen(onRunAction: (String) -> Unit = {}, onNavigate: (String) -> Unit = {}) {
     var selectedColor by remember { mutableStateOf("Grafit") }
     var favorited by remember { mutableStateOf(false) }
     var quantity by remember { mutableIntStateOf(1) }
@@ -38,7 +46,7 @@ fun ProductDetailScreen(onRunAction: (String) -> Unit = {}) {
             TopAppBar(
                 title = { Text("Ürün Detayı", fontWeight = FontWeight.SemiBold) },
                 navigationIcon = {
-                    IconButton(onClick = { finishOrBack() }) {
+                    IconButton(onClick = { onNavigate("dashboard-activity") }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Geri")
                     }
                 },

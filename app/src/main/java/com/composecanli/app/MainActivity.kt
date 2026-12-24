@@ -22,10 +22,10 @@ import com.composecanli.app.logic.ApiClient
 import com.composecanli.app.logic.AppPermissions
 import com.composecanli.app.logic.rememberPermissionRequester
 import com.composecanli.app.screens.SplashScreen
-import com.composecanli.app.screens.DashboardScreen
 import com.composecanli.app.screens.LoginScreen
 import com.composecanli.app.screens.ProductDetailScreen
 import com.composecanli.app.screens.ProfileScreen
+import com.composecanli.app.screens.MainScreen
 import com.composecanli.app.ui.theme.ComposeCanliTheme
 
 class MainActivity : ComponentActivity() {
@@ -77,7 +77,8 @@ fun AppNavigation() {
                 }
             }
             "act-my1ic6pj" -> navController.navigate("product-detail-activity")
-            "act-my1iegwf" -> navController.navigate("profile-activity")
+            "act-code-arrowback-1" -> navController.navigate("dashboard-activity")
+            "act-code-yatr-2" -> navController.navigate("par-yatirkt")
         }
     }
 
@@ -96,23 +97,23 @@ fun AppNavigation() {
                 composable("splash") {
                     SplashScreen(
                         onFinished = {
-                            navController.navigate("dashboard-activity") {
+                            navController.navigate("login-activity") {
                                 popUpTo("splash") { inclusive = true }
                             }
                         }
                     )
                 }
-                composable("dashboard-activity") {
-                    DashboardScreen(onRunAction = ::handleAction)
-                }
                 composable("login-activity") {
                     LoginScreen(onRunAction = ::handleAction)
                 }
                 composable("product-detail-activity") {
-                    ProductDetailScreen(onRunAction = ::handleAction)
+                    ProductDetailScreen(onRunAction = ::handleAction, onNavigate = { route -> runCatching { navController.navigate(route) } })
                 }
                 composable("profile-activity") {
                     ProfileScreen(onRunAction = ::handleAction)
+                }
+                composable("ekran-pi4yvi") {
+                    MainScreen(onRunAction = ::handleAction, onNavigate = { route -> runCatching { navController.navigate(route) } })
                 }
             }
         }
