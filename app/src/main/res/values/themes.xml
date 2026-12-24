@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.ComposeCanli" parent="android:Theme.Material.NoActionBar" />
+</resources>
