@@ -38,11 +38,9 @@ fun ProductDetailScreen(onRunAction: (String) -> Unit = {}) {
             TopAppBar(
                 title = { Text("Ürün Detayı", fontWeight = FontWeight.SemiBold) },
                 navigationIcon = {
-                  Button(onClick = { onRunAction("act-my0wv30d") }) {
-    Text("Geri")
-    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Geri")
-}
-                   
+                    IconButton(onClick = { finishOrBack() }) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Geri")
+                    }
                 },
                 actions = {
                     IconButton(onClick = { favorited = !favorited }) {
@@ -76,7 +74,7 @@ fun ProductDetailScreen(onRunAction: (String) -> Unit = {}) {
                         )
                     }
                     Button(
-                        onClick = { quantity++; onRunAction("act-my0ychqb") },
+                        onClick = { quantity++ },
                         modifier = Modifier
                             .weight(1.4f)
                             .height(48.dp)

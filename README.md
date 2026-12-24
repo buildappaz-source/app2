@@ -5,7 +5,7 @@ Bu proje **ComposeCanlı** tarafından üretildi. XML layout dosyası (`res/layo
 ## Otomatik Bağlanan Özellikler
 
 - **NavHost Yönlendirme**: `MainActivity.kt` tüm ekranları ve buton geçişlerini otomatik bağlar.
-- **REST API**: `logic/ApiClient.kt` (3 endpoint) butonlara otomatik bağlanır ve yanıtı `Snackbar` ile gösterir.
+- **REST API**: `logic/ApiClient.kt` (2 endpoint) butonlara otomatik bağlanır ve yanıtı `Snackbar` ile gösterir.
 - **İzinler**: `logic/PermissionsHelper.kt` ve `AndroidManifest.xml` (2 izin) otomatik yapılandırılır.
 
 ## GitHub Actions APK Build

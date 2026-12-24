@@ -26,7 +26,6 @@ import com.composecanli.app.screens.DashboardScreen
 import com.composecanli.app.screens.LoginScreen
 import com.composecanli.app.screens.ProductDetailScreen
 import com.composecanli.app.screens.ProfileScreen
-import com.composecanli.app.screens.ProfileScreen
 import com.composecanli.app.ui.theme.ComposeCanliTheme
 
 class MainActivity : ComponentActivity() {
@@ -78,25 +77,6 @@ fun AppNavigation() {
                     scope.launch { snackbarHostState.showSnackbar("CAMERA izni AndroidManifest.xml içinde tanımlı.") }
                 }
             }
-            "act-my0worb8" -> navController.navigate("product-detail-activity")
-            "act-my0wv30d" -> navController.navigate("dashboard-activity")
-            "act-my0x9pyn" -> navController.navigate("login-activity")
-            "act-my0ycbh0" -> scope.launch {
-                val res = ApiClient.getUser()
-                val msg = res.fold(
-                    onSuccess = { "getUser: " + it.take(90) },
-                    onFailure = { "Hata: " + (it.message ?: "bağlantı hatası") }
-                )
-                snackbarHostState.showSnackbar(msg)
-            }
-            "act-my0ychqb" -> scope.launch {
-                val res = ApiClient.getUser()
-                val msg = res.fold(
-                    onSuccess = { "getUser: " + it.take(90) },
-                    onFailure = { "Hata: " + (it.message ?: "bağlantı hatası") }
-                )
-                snackbarHostState.showSnackbar(msg)
-            }
         }
     }
 
@@ -131,9 +111,6 @@ fun AppNavigation() {
                     ProductDetailScreen(onRunAction = ::handleAction)
                 }
                 composable("profile-activity") {
-                    ProfileScreen(onRunAction = ::handleAction)
-                }
-                composable("ekran-xfxb9q") {
                     ProfileScreen(onRunAction = ::handleAction)
                 }
             }

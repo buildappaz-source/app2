@@ -139,23 +139,13 @@ fun DashboardScreen(onRunAction: (String) -> Unit = {}) {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-
-                  Button(
-                        onClick { selectedTab = 0 },  
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Icon(Icons.AutoMirrored.Filled.Send, contentDescription = null)
-                        Spacer(modifier = Modifier.width(1.dp))
-                        Text("Para Al")
-                    }
-                  
                     Button(
-                        onClick = { selectedTab = 1; onRunAction("act-my0x9pyn") },
+                        onClick = { selectedTab = 1; onRunAction("act-send-money") },
                         modifier = Modifier.weight(1f)
                     ) {
                         Icon(Icons.AutoMirrored.Filled.Send, contentDescription = null)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Para Gönder dfgd")
+                        Text("Para Gönder")
                     }
                     OutlinedButton(
                         onClick = { selectedTab = 0 },

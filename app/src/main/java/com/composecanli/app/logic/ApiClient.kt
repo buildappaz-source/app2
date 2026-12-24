@@ -44,7 +44,4 @@ object ApiClient {
 
     suspend fun sendLogin(jsonBody: String = "{\"email\":\"mert.kaya@ornek.com\"}"): Result<String> =
         executeRequest(url = "https://jsonplaceholder.typicode.com/posts", method = "POST", jsonBody = jsonBody)
-
-    suspend fun getUser(jsonBody: String = "{   \"ok\": true,   \"id\": \"--\",   \"name\": \"--\",   \"surname\": \"--\" }"): Result<String> =
-        executeRequest(url = "https://digicallnet.duckdns.org/api/messages/get", method = "POST", jsonBody = jsonBody)
 }

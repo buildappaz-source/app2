@@ -41,14 +41,14 @@ fun SplashScreen(onFinished: () -> Unit) {
     LaunchedEffect(Unit) {
         alpha.animateTo(1f, animationSpec = tween(durationMillis = 520, easing = FastOutSlowInEasing))
         scale.animateTo(1f, animationSpec = tween(durationMillis = 480, easing = FastOutSlowInEasing))
-        delay(1200L)
+        delay(1800L)
         onFinished()
     }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF04287C))
+            .background(Color(0xFF0F172A))
             .padding(32.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -59,18 +59,24 @@ fun SplashScreen(onFinished: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.app_logo),
-                contentDescription = "ComposeCanlı App",
+            Box(
                 modifier = Modifier
-                    .size(96.dp)
-                    .clip(RoundedCornerShape(24.dp)),
-                contentScale = ContentScale.Crop
-            )
+                    .size(92.dp)
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(Color(0xFFF8FAFC).copy(alpha = 0.14f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "CO",
+                    color = Color(0xFFF8FAFC),
+                    fontSize = 32.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
             Spacer(modifier = Modifier.height(22.dp))
             Text(
-                text = "ComposeCanlı App",
-                color = Color(0xFFA3C9F0),
+                text = "ComposeCanlı",
+                color = Color(0xFFF8FAFC),
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
@@ -78,7 +84,7 @@ fun SplashScreen(onFinished: () -> Unit) {
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = "Jetpack Compose Android Uygulaması",
-                color = Color(0xFFA3C9F0).copy(alpha = 0.72f),
+                color = Color(0xFFF8FAFC).copy(alpha = 0.72f),
                 fontSize = 14.sp,
                 textAlign = TextAlign.Center
             )
